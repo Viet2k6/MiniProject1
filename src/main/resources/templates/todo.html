@@ -1,0 +1,111 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card mb-4">
+        <div class="card-header">
+            Thêm công việc
+        </div>
+        <div class="card-body">
+            <form th:action="@{/add}" method="post" th:object="${todo}">
+                <div class="form-group">
+                    <label>Nội dung</label>
+                    <input type="text" class="form-control" th:field="*{content}">
+                    <small class="text-danger" th:errors="*{content}"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Hạn</label>
+                    <input type="date" class="form-control" th:field="*{dueDate}">
+                    <small class="text-danger" th:errors="*{dueDate}"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Trạng thái</label><br>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{status}" value="TODO">
+                        <label class="form-check-label">TODO</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{status}" value="DOING">
+                        <label class="form-check-label">DOING</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{status}" value="DONE">
+                        <label class="form-check-label">DONE</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Độ ưu tiên</label><br>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{priority}" value="LOW">
+                        <label class="form-check-label">LOW</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{priority}" value="MEDIUM">
+                        <label class="form-check-label">MEDIUM</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{priority}" value="HIGH">
+                        <label class="form-check-label">HIGH</label>
+                    </div>
+                </div>
+                <button type="submit">Thêm</button>
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Danh sách công việc</div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nội dung</th>
+                    <th>Hạn</th>
+                    <th>Trạng thái</th>
+                    <th>Ưu tiên</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${todos}">
+                    <td th:text="${t.id}"></td>
+                    <td th:text="${t.content}"></td>
+                    <td th:text="${t.dueDate}"></td>
+                    <td th:text="${t.status}"></td>
+                    <td th:text="${t.priority}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
